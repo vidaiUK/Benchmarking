@@ -1,33 +1,45 @@
-# VidaiServer Benchmark Suite v2
 
-Fair, reproducible benchmarks comparing LLM proxy gateways using VidaiMock as a consistent backend.
+<p align="center">
+	<img src="https://img.shields.io/badge/LLM%20Gateway%20Benchmarking-blueviolet?style=for-the-badge" alt="Benchmark Badge"/>
+	<img src="https://img.shields.io/badge/Version-2.0-brightgreen?style=for-the-badge" alt="Version Badge"/>
+</p>
 
-**Note**: The K6 is run with —out json. The Json files generated could be as large as 3.5GB each on certain tests. Ensure you have enough space
+# 🚀 VidaiServer Benchmark Suite v2
 
-## Quick Start
+**Fair, reproducible benchmarks for LLM proxy gateways using VidaiMock as a consistent backend.**
+
+> ⚠️ **Note:** K6 is run with `--out json`. The JSON files generated can be as large as 3.5GB each on certain tests. **Ensure you have enough disk space!**
+
+
+---
+
+## 🏁 Quick Start
 
 ```bash
-# 1. Setup
+# 1️⃣ Setup
 ./scripts/setup.sh
 
-# 2. Configure environment (With VidaiServer Binaries)
+# 2️⃣ Configure environment (With VidaiServer Binaries)
 # cp configs/env/enterprise.env.template configs/env/enterprise.env
 # cp configs/env/admin.env.template configs/env/admin.env
 # source configs/env/enterprise.env && source configs/env/admin.env
 
-# 3. Start services
+# 3️⃣ Start services
 ./scripts/start_services.sh mac competitors   # or 'linux' on Linux
 
-# 4. Validate VidaiMock configuration
+# 4️⃣ Validate VidaiMock configuration
 ./scripts/validate_vidaimock.sh all
 
-# 5. Run benchmarks
-./run_benchmark.sh all      # Full detailed (~5 min)****
+# 5️⃣ Run benchmarks
+./run_benchmark.sh all         # Full detailed (~2 hrs)
 ./run_benchmark.sh sanity      # Quick validation (~5 min)
 ./run_benchmark.sh throughput  # Full throughput test (~60 min)
 ```
 
-## Benchmark Modes
+
+---
+
+## 🧪 Benchmark Modes
 
 | Mode | Duration | Purpose |
 |------|----------|---------|
@@ -37,7 +49,10 @@ Fair, reproducible benchmarks comparing LLM proxy gateways using VidaiMock as a 
 | `quick` | ~15 min | Sanity + limited throughput |
 | `all` | ~2 hrs | Complete benchmark suite |
 
-## Targets Tested
+
+---
+
+## 🎯 Targets Tested
 
 | Target | Description |
 |--------|-------------|
@@ -49,7 +64,10 @@ Fair, reproducible benchmarks comparing LLM proxy gateways using VidaiMock as a 
 | **LiteLLM** | Python proxy |
 | **Portkey** | Node.js proxy |
 
-## VidaiMock Per-Request Control
+
+---
+
+## 🛠️ VidaiMock Per-Request Control
 
 VidaiMock supports per-request configuration via HTTP headers - no restart needed:
 
@@ -62,7 +80,10 @@ VidaiMock supports per-request configuration via HTTP headers - no restart neede
 
 This enables mixed-traffic tests without profile switching.
 
-## Key Metrics
+
+---
+
+## 📊 Key Metrics
 
 | Metric | Description |
 |--------|-------------|
@@ -71,7 +92,10 @@ This enables mixed-traffic tests without profile switching.
 | **Error Amplification** | Gateway errors vs backend errors |
 | **Resilience Grade** | How gateway handles backend failures |
 
-## Results
+
+---
+
+## 📁 Results
 
 Results saved to `results/<timestamp>/`:
 - `sanity_*.json` - Quick validation results
@@ -80,7 +104,10 @@ Results saved to `results/<timestamp>/`:
 - `charts/` - PNG visualizations
 - `charts/SUMMARY.md` - Markdown report
 
-## Directory Structure
+
+---
+
+## 🗂️ Directory Structure
 
 ```
 real_benchmark_v2/
@@ -107,7 +134,10 @@ real_benchmark_v2/
 └── results/                   # Output (timestamped)
 ```
 
-## Prerequisites
+
+---
+
+## ⚙️ Prerequisites
 
 - Docker
 - k6 (`brew install k6` or `apt install k6`)
@@ -115,7 +145,10 @@ real_benchmark_v2/
 - Free ports: 3000, 4000, 5433, 8080, 8100, 8787
 - `VIDAI_LICENSE_KEY` and `VIDAI_ADMIN_KEY` environment variables
 
-## Environment Variables
+
+---
+
+## 🌱 Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -124,7 +157,10 @@ real_benchmark_v2/
 | `CHAOS_RPS` | 500 | RPS for chaos tests |
 | `CHAOS_DURATION` | 60s | Duration for chaos tests |
 
-## Troubleshooting
+
+---
+
+## 🩺 Troubleshooting
 
 ```bash
 # Check services
@@ -140,7 +176,10 @@ docker compose down -v
 ./scripts/start_services.sh mac competitors
 ```
 
-## Error Classification
+
+---
+
+## 🚦 Error Classification
 
 Chaos tests distinguish expected errors from unexpected errors:
 
@@ -149,7 +188,10 @@ Chaos tests distinguish expected errors from unexpected errors:
 
 This ensures accurate resilience grading.
 
-## See Also
+
+---
+
+## 📚 See Also
 
 - [METHODOLOGY.md](METHODOLOGY.md) - Detailed test methodology
 - [docs/VIDAIMOCK_API_REFERENCE.md](docs/VIDAIMOCK_API_REFERENCE.md) - VidaiMock curl examples
