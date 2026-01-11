@@ -1,0 +1,69 @@
+# Seed configuration for benchmarking with VidaiMock
+# VidaiMock should be running on port 8100
+# All providers point to VidaiMock for fair comparison
+
+providers:
+  # OpenAI-compatible mock
+  openai-mock:
+    endpoint: "http://127.0.0.1:8100/v1"
+    api_key: "mock-openai-key"
+    protocol: openai
+    discovery: false
+    model_prefixes: ["gpt-", "o1-"]
+
+  # Anthropic mock (through OpenAI protocol)
+  anthropic-mock:
+    endpoint: "http://127.0.0.1:8100/v1"
+    api_key: "mock-anthropic-key"
+    protocol: openai
+    discovery: false
+    model_prefixes: ["claude-"]
+
+  # Gemini mock (through OpenAI protocol)
+  gemini-mock:
+    endpoint: "http://127.0.0.1:8100/v1"
+    api_key: "mock-gemini-key"
+    protocol: openai
+    discovery: false
+    model_prefixes: ["gemini-"]
+
+# Model assignments
+models:
+  # OpenAI models
+  gpt-4:
+    provider: openai-mock
+  gpt-4o:
+    provider: openai-mock
+  gpt-4-turbo:
+    provider: openai-mock
+  gpt-3.5-turbo:
+    provider: openai-mock
+
+  # Anthropic models
+  claude-3-opus:
+    provider: anthropic-mock
+  claude-3-sonnet:
+    provider: anthropic-mock
+  claude-sonnet:
+    provider: anthropic-mock
+  claude-3-haiku:
+    provider: anthropic-mock
+  claude-haiku:
+    provider: anthropic-mock
+
+  # Gemini models
+  gemini-pro:
+    provider: gemini-mock
+  gemini-1.5-pro:
+    provider: gemini-mock
+  gemini-flash:
+    provider: gemini-mock
+
+# API Keys for benchmark access
+keys:
+  sk-xxxxxxxxxx:
+    owner: benchmark@test.com
+    role: user
+  sk-xxxxxxxxx:
+    owner: admin@test.com
+    role: admin

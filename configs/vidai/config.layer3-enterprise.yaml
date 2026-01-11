@@ -1,0 +1,28 @@
+# Layer 3: Full Enterprise (Regex + PostgreSQL Telemetry + Request Logging)
+# Requires Enterprise license and VIDAI_POSTGRES_URL env var
+listen_addr: "0.0.0.0:3000"
+
+performance:
+  server_core_count: auto
+
+admin:
+  secret: "${VIDAI_ADMIN_KEY}"
+
+database:
+  path: "data/vidai-layer3.db"
+  seed_config: "configs/vidai/seed.benchmark.yaml"
+
+# PostgreSQL telemetry (Enterprise)
+telemetry:
+  backend: postgres
+  token_counting: realtime
+
+# Regex guardrails (no ONNX)
+guardrails:
+  enabled: true
+
+# Request logging to PostgreSQL
+request_logging:
+  enabled: true
+  sample_rate: 1.0            # 100% of requests
+  always_log_errors: true

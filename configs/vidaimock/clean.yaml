@@ -1,0 +1,54 @@
+# VidaiMock Configuration - CLEAN (Ideal Conditions)
+# Purpose: Pure overhead measurement, 0 latency, 0 errors
+# Use for: Baseline tests, theoretical max RPS, overhead calculations
+
+mode: benchmark
+
+# No errors - ideal conditions
+errors:
+  error_rate: 0
+
+# No artificial latency - instant responses
+latency:
+  enabled: false
+  min_ms: 0
+  max_ms: 0
+
+# Provider configurations
+providers:
+  openai:
+    models:
+      - id: gpt-4
+        tokens_per_second: 1000  # Fast for benchmarks
+      - id: gpt-4-turbo
+        tokens_per_second: 1000
+      - id: gpt-3.5-turbo
+        tokens_per_second: 1000
+      - id: gpt-4o
+        tokens_per_second: 1000
+
+  anthropic:
+    models:
+      - id: claude-3-opus
+        tokens_per_second: 1000
+      - id: claude-3-sonnet
+        tokens_per_second: 1000
+      - id: claude-3-haiku
+        tokens_per_second: 1000
+
+  gemini:
+    models:
+      - id: gemini-pro
+        tokens_per_second: 1000
+      - id: gemini-1.5-pro
+        tokens_per_second: 1000
+      - id: gemini-flash
+        tokens_per_second: 1000
+
+# Response behavior
+defaults:
+  latency_enabled: false
+  include_usage: true
+  streaming_enabled: true
+  # Fast token generation for streaming
+  streaming_delay_ms: 0

@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node.js
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.*
+
+# VSCode
+.vscode/
+
+# Misc
+~$*
+*.swp
+*.swo
+
+# Ignore backup and temp files
+*~
+*.bak
+*.tmp
+
+# Ignore system files
+Thumbs.db

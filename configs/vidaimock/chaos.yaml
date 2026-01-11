@@ -1,0 +1,70 @@
+# VidaiMock Configuration - CHAOS (Stress Testing)
+# Purpose: Stress test resilience with random failures
+# Use for: Breaking point tests, resilience verification
+
+mode: benchmark
+
+# High error rate - chaos testing
+errors:
+  error_rate: 10  # 10% errors
+  distribution:
+    rate_limit: 50   # 429 - rate limits
+    server_error: 40 # 500 - server errors
+    bad_request: 10  # 400 - validation errors
+
+# Chaotic latency - unpredictable
+latency:
+  enabled: true
+  min_ms: 0        # Some instant responses
+  max_ms: 500      # Some slow responses
+  jitter_ms: 200   # High variability
+  spike_probability: 0.10  # 10% chance of spike
+  spike_max_ms: 5000       # Spikes up to 5s
+
+# Provider configurations with chaotic behavior
+providers:
+  openai:
+    models:
+      - id: gpt-4
+        latency_ms: 500
+        tokens_per_second: 10
+      - id: gpt-4-turbo
+        latency_ms: 300
+        tokens_per_second: 20
+      - id: gpt-3.5-turbo
+        latency_ms: 150
+        tokens_per_second: 40
+      - id: gpt-4o
+        latency_ms: 200
+        tokens_per_second: 30
+
+  anthropic:
+    models:
+      - id: claude-3-opus
+        latency_ms: 600
+        tokens_per_second: 10
+      - id: claude-3-sonnet
+        latency_ms: 300
+        tokens_per_second: 20
+      - id: claude-3-haiku
+        latency_ms: 100
+        tokens_per_second: 50
+
+  gemini:
+    models:
+      - id: gemini-pro
+        latency_ms: 250
+        tokens_per_second: 30
+      - id: gemini-1.5-pro
+        latency_ms: 400
+        tokens_per_second: 15
+      - id: gemini-flash
+        latency_ms: 80
+        tokens_per_second: 50
+
+# Response behavior
+defaults:
+  latency_enabled: true
+  include_usage: true
+  streaming_enabled: true
+  streaming_delay_ms: 100  # Very slow token delivery during chaos

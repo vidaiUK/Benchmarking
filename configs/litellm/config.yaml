@@ -1,0 +1,90 @@
+# LiteLLM Configuration for Benchmark
+# All models route to VidaiMock on port 8100
+# This ensures fair comparison with same backend
+
+model_list:
+  # OpenAI models -> VidaiMock
+  - model_name: gpt-4
+    litellm_params:
+      model: openai/gpt-4
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-openai-key
+
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-openai-key
+
+  - model_name: gpt-4-turbo
+    litellm_params:
+      model: openai/gpt-4-turbo
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-openai-key
+
+  - model_name: gpt-3.5-turbo
+    litellm_params:
+      model: openai/gpt-3.5-turbo
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-openai-key
+
+  # Anthropic models -> VidaiMock (OpenAI protocol)
+  - model_name: claude-3-opus
+    litellm_params:
+      model: openai/claude-3-opus
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-anthropic-key
+
+  - model_name: claude-3-sonnet
+    litellm_params:
+      model: openai/claude-3-sonnet
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-anthropic-key
+
+  - model_name: claude-sonnet
+    litellm_params:
+      model: openai/claude-sonnet
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-anthropic-key
+
+  - model_name: claude-3-haiku
+    litellm_params:
+      model: openai/claude-3-haiku
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-anthropic-key
+
+  - model_name: claude-haiku
+    litellm_params:
+      model: openai/claude-haiku
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-anthropic-key
+
+  # Gemini models -> VidaiMock (OpenAI protocol)
+  - model_name: gemini-pro
+    litellm_params:
+      model: openai/gemini-pro
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-gemini-key
+
+  - model_name: gemini-1.5-pro
+    litellm_params:
+      model: openai/gemini-1.5-pro
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-gemini-key
+
+  - model_name: gemini-flash
+    litellm_params:
+      model: openai/gemini-flash
+      api_base: http://host.docker.internal:8100/v1
+      api_key: mock-gemini-key
+
+# General settings
+general_settings:
+  master_key: "sk-litellm-bench"
+  database_type: local  # No DB overhead for benchmarks
+
+litellm_settings:
+  drop_params: true  # Allow unknown params
+  set_verbose: false  # Disable verbose logging for performance
+  num_retries: 0  # No retries during benchmarks
+  request_timeout: 30

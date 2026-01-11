@@ -1,0 +1,70 @@
+# VidaiMock Configuration - DEGRADED (Provider Issues)
+# Purpose: Simulate provider having issues
+# Use for: Resilience testing, error handling verification
+
+mode: benchmark
+
+# Higher error rate - provider degradation
+errors:
+  error_rate: 5  # 5% errors
+  distribution:
+    rate_limit: 80   # 429 - mostly rate limits during degradation
+    server_error: 15 # 500 - some server errors
+    bad_request: 5   # 400 - occasional validation errors
+
+# Higher latency with occasional spikes
+latency:
+  enabled: true
+  min_ms: 100
+  max_ms: 500
+  jitter_ms: 100
+  spike_probability: 0.05  # 5% chance of spike
+  spike_max_ms: 2000       # Spikes up to 2s
+
+# Provider configurations with degraded latencies
+providers:
+  openai:
+    models:
+      - id: gpt-4
+        latency_ms: 300
+        tokens_per_second: 20
+      - id: gpt-4-turbo
+        latency_ms: 200
+        tokens_per_second: 30
+      - id: gpt-3.5-turbo
+        latency_ms: 100
+        tokens_per_second: 50
+      - id: gpt-4o
+        latency_ms: 150
+        tokens_per_second: 40
+
+  anthropic:
+    models:
+      - id: claude-3-opus
+        latency_ms: 400
+        tokens_per_second: 15
+      - id: claude-3-sonnet
+        latency_ms: 200
+        tokens_per_second: 30
+      - id: claude-3-haiku
+        latency_ms: 80
+        tokens_per_second: 70
+
+  gemini:
+    models:
+      - id: gemini-pro
+        latency_ms: 150
+        tokens_per_second: 40
+      - id: gemini-1.5-pro
+        latency_ms: 250
+        tokens_per_second: 25
+      - id: gemini-flash
+        latency_ms: 60
+        tokens_per_second: 70
+
+# Response behavior
+defaults:
+  latency_enabled: true
+  include_usage: true
+  streaming_enabled: true
+  streaming_delay_ms: 50  # Slower token delivery during degradation

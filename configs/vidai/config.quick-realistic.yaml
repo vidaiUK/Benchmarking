@@ -1,0 +1,25 @@
+# Quick Realistic: Token Counting + Regex Guardrails
+# No PostgreSQL, no request logging - just the core features
+listen_addr: "0.0.0.0:3000"
+
+# Token counting enabled (realtime)
+telemetry:
+  token_counting: realtime
+
+performance:
+  server_core_count: auto
+
+admin:
+  secret: "${VIDAI_ADMIN_KEY}"
+
+database:
+  path: "data/vidai-quick-realistic.db"
+  seed_config: "configs/vidai/seed.benchmark.yaml"
+
+# Regex guardrails enabled, ONNX disabled
+guardrails:
+  enabled: true
+
+# Request logging disabled
+request_logging:
+  enabled: false

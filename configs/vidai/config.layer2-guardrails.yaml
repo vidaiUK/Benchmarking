@@ -1,0 +1,21 @@
+# Layer 2: Base + Regex Guardrails
+# Requires Enterprise license
+listen_addr: "0.0.0.0:3000"
+
+telemetry:
+  token_counting: skip  # No telemetry overhead
+
+performance:
+  server_core_count: auto
+
+admin:
+  secret: "${VIDAI_ADMIN_KEY}"
+
+database:
+  path: "data/vidai-layer2.db"
+  seed_config: "configs/vidai/seed.benchmark.yaml"
+
+# Regex guardrails enabled, ONNX disabled
+guardrails:
+  enabled: true
+

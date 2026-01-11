@@ -1,0 +1,55 @@
+{# Dynamic response based on X-Response-Size header and tool calling #}
+{%- set size_hint = headers['x-response-size'] | default(value='small') -%}
+{%- if size_hint == 'large' -%}
+  {%- set repeat_count = 320 -%}
+{%- elif size_hint == 'medium' -%}
+  {%- set repeat_count = 80 -%}
+{%- else -%}
+  {%- set repeat_count = 5 -%}
+{%- endif -%}
+{%- set msg_count = json.messages | length | default(value=1) -%}
+{%- set prompt_tokens = msg_count * 15 -%}
+{%- set has_tools = json.tools is defined -%}
+{%- if has_tools -%}
+{%- set completion_tokens = 25 -%}
+{%- else -%}
+{%- set completion_tokens = repeat_count * 25 -%}
+{%- endif -%}
+{%- set total_tokens = prompt_tokens + completion_tokens -%}
+{
+  "id": "chatcmpl-{{ uuid() }}",
+  "object": "chat.completion",
+  "created": {{ timestamp() }},
+  "model": "{{ json.model | default(value='gpt-4') }}",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+{%- if has_tools %}
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_{{ random_int(min=1000, max=9999) }}",
+            "type": "function",
+            "function": {
+              "name": "{{ json.tools[0].function.name | default(value='mock_function') }}",
+              "arguments": "{\"location\": \"Mock City\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+{%- else %}
+        "content": "{% for i in range(end=repeat_count) %}The quick brown fox jumps over the lazy dog. This sentence is approximately one hundred characters long for benchmarking purposes. {% endfor %}"
+      },
+      "finish_reason": "stop"
+{%- endif %}
+    }
+  ],
+  "usage": {
+    "prompt_tokens": {{ prompt_tokens }},
+    "completion_tokens": {{ completion_tokens }},
+    "total_tokens": {{ total_tokens }}
+  }
+}

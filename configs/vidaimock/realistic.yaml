@@ -1,0 +1,68 @@
+# VidaiMock Configuration - REALISTIC (Production-like)
+# Purpose: Simulate normal production traffic conditions
+# Use for: Production baseline tests, realistic overhead measurements
+
+mode: benchmark
+
+# Low error rate - typical production
+errors:
+  error_rate: 0.5  # 0.5% errors
+  distribution:
+    rate_limit: 60   # 429 - most common real error
+    server_error: 30 # 500 - occasional server issues
+    bad_request: 10  # 400 - rare validation errors
+
+# Realistic latency - typical provider response times
+latency:
+  enabled: true
+  min_ms: 50
+  max_ms: 200
+  jitter_ms: 30
+
+# Provider configurations with realistic latencies
+providers:
+  openai:
+    models:
+      - id: gpt-4
+        latency_ms: 150
+        tokens_per_second: 30
+      - id: gpt-4-turbo
+        latency_ms: 100
+        tokens_per_second: 50
+      - id: gpt-3.5-turbo
+        latency_ms: 50
+        tokens_per_second: 80
+      - id: gpt-4o
+        latency_ms: 80
+        tokens_per_second: 60
+
+  anthropic:
+    models:
+      - id: claude-3-opus
+        latency_ms: 200
+        tokens_per_second: 25
+      - id: claude-3-sonnet
+        latency_ms: 100
+        tokens_per_second: 45
+      - id: claude-3-haiku
+        latency_ms: 40
+        tokens_per_second: 100
+
+  gemini:
+    models:
+      - id: gemini-pro
+        latency_ms: 80
+        tokens_per_second: 60
+      - id: gemini-1.5-pro
+        latency_ms: 120
+        tokens_per_second: 40
+      - id: gemini-flash
+        latency_ms: 30
+        tokens_per_second: 100
+
+# Response behavior
+defaults:
+  latency_enabled: true
+  include_usage: true
+  streaming_enabled: true
+  streaming_delay_ms: 20  # Realistic token spacing
